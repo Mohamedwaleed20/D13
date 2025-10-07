@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <audio controls autoplay loop ontimeupdate="changeRangeTime()">
+        <source src="Super Mario Bros (NES) Music - Overworld Theme.ogg">
+        <source src="Super Mario Bros (NES) Music - Overworld Theme.mp3">
+    </audio>
+    <button onclick="playAudio()">play audio</button>
+    <button onclick="pauseAudio()">pause audio</button>
+    <button onclick="stopAudio()">stop audio</button>
+    <button onclick="muteAudio()">mute</button>
+    <input oninput="changeVol()" type="range" min="0" max="1" step="0.1" value="1">
+    time <input oninput="changeTime()" id="time" type="range" min="0" value="0">
+    <script>
+        var audio = document.querySelector("audio");
+       var rangeTime = document.getElementById("time"); 
+        window.addEventListener("load",function(){
+            rangeTime.setAttribute("max",audio.duration);
+
+        })
+        function changeRangeTime(){
+            rangeTime.value = audio.currentTime;
+        }
+        function changeTime(){
+            audio.currentTime = rangeTime.value;
+
+        }
+        function changeVol(){
+            var range = document.querySelector("input[type='range']");
+            audio.volume = range.value;
+        }
+        function muteAudio()
+        {
+           // console.log(audio.muted);//boolean
+            audio.muted = !audio.muted;
+            // audio.muted = true;
+        }
+        function playAudio(){
+            audio.play();
+
+        }
+        function pauseAudio(){
+            audio.pause();
+
+        }
+        function stopAudio(){
+            audio.load();
+            audio.pause();
+
+        }
+
+    </script>
+    
+</body>
+</html>

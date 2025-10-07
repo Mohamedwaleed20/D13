@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Media Player</title>
+</head>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.media-player {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+    text-align: center;
+}
+.album-art {
+    width: 150px;
+    height: 150px;
+    border-radius: 10px;
+}
+.controls {
+    margin: 20px 0;
+}
+button {
+    margin: 0 5px;
+}
+</style>
+<body>
+    <div class="media-player">
+        <img src="./Untitled.jpg" alt="AMR DIAB" class="album-art">
+        <div class="controls">
+            <button onclick="prevTrack()">Prev</button>
+            <button onclick="playTrack()">Play</button>
+            <button onclick="pauseTrack()">Pause</button>
+            <button onclick="stopTrack()">Stop</button>
+            <button onclick="nextTrack()">Next</button>
+            <button onclick="toggleMute()">Mute</button>
+            <input type="range" id="seek-bar" value="0" step="1" min="0">
+        </div>
+        <div class="track-list">
+            <div id="track-title">AMR DIAB</div>
+            <ul>
+                <li onclick="loadTrack(0)">Khatfoony</li>
+                <li onclick="loadTrack(1)">shaif Amar</li>
+                <li onclick="loadTrack(2)">Baba</li>
+                <li onclick="loadTrack(3)">Ebtadena</li>
+            </ul>
+        </div>
+    </div>
+    
+    <audio id="audio-player" src=""></audio>
+    <script src="script1.js"></script>
+</body>
+</html>

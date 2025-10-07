@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Color Range</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        #colorText {
+            font-size: 24px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Text Color Range</h2>
+    <label for="redRange">Red: </label>
+    <input type="range" id="redRange" min="0" max="255" value="0"><br>
+
+    <label for="greenRange">Green: </label>
+    <input type="range" id="greenRange" min="0" max="255" value="0"><br>
+
+    <label for="blueRange">Blue: </label>
+    <input type="range" id="blueRange" min="0" max="255" value="0"><br>
+
+    <div id="colorText">Change the 3 Color Ranges above and observe my color Change</div>
+
+    <script>
+        const redRange = document.getElementById('redRange');
+        const greenRange = document.getElementById('greenRange');
+        const blueRange = document.getElementById('blueRange');
+        const colorText = document.getElementById('colorText');
+
+        function updateColor() {
+            const r = redRange.value;
+            const g = greenRange.value;
+            const b = blueRange.value;
+            colorText.style.color = `rgb(${r}, ${g}, ${b})`;
+        }
+
+        redRange.addEventListener('input', updateColor);
+        greenRange.addEventListener('input', updateColor);
+        blueRange.addEventListener('input', updateColor);
+    </script>
+</body>
+</html>

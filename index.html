@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Email Address</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Change Email Address</h1>
+
+    <form action="#" method="post">
+        <label for="username">Username<span class="error">*</span></label><br>
+        <input type="text" id="username" name="username" required 
+            placeholder="Please enter username"
+            pattern="[A-Za-z]+" 
+            title="Please enter a valid username."><br>
+        <small class="error">The required user name may only be a series of alphabetical characters.</small><br><br>
+        <label for="email">Email<span class="error">*</span></label><br>
+        <input type="email" id="email" name="email" required 
+            placeholder="Please enter email"
+            pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" 
+            title="Please enter a valid email address."><br>
+        <small class="error">Email must include special characters such as '@' and a domain.</small><br><br>
+        
+        <input type="submit" value="Change">
+    </form>
+
+</body>
+</html>
